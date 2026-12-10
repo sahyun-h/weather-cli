@@ -1,21 +1,25 @@
 # weather-cli
 
-A small command line tool that shows the current weather for any city.
+A lightweight Python command-line tool that shows the current weather and a 3-day forecast for any city. Poweredfree [Open-Meteo](https://open-meteo.com/) API.
 
 ## Example
 
 ```
 > python weather.py Berlin
 Berlin, Germany
-Temperature: 6.7 °C
-Raining
-Wind: 16.5 km/h
+Today: 7.4 °C, Raining, wind 12.1 km/h
+
+Fri    Raining          0.1 to  4.5 °C
+Sat    Snowing         -0.2 to  1.3 °C
+Sun    Cloudy          -2.7 to -0.2 °C
 ```
 
 ## Features
 
 - Look up any city by name
 - Shows temperature, wind speed and a short description (sunny, cloudy, raining, ...)
+- 3-day forecast with the low and high temperature for each day
+- Uses the city's own time zone, so "tomorrow" is tomorrow where the city is
 - Tells day from night, so a clear sky at night is "Clear night", not "Sunny"
 - Defaults to Berlin when no city is given
 
@@ -41,7 +45,7 @@ If the city can't be found, the script says so and exits.
 ## How it works
 
 1. The city name is sent to the [Open-Meteo geocoding API](https://open-meteo.com/en/docs/geocoding-api), which returns its latitude and longitude.
-2. Those coordinates are sent to the [Open-Meteo forecast API](https://open-meteo.com/en/docs), which returns the current weather.
+2. Those coordinates are sent to the [Open-Meteo forecast API](https://open-meteo.com/en/docs), which returns the current weather and the forecast for the next days.
 3. The forecast API describes the sky as a number, a [WMO weather code](https://www.nodc.noaa.gov/archive/arc0021/0002199/1.1/data/0-data/HTML/WMO-CODE/WMO4677.HTM). The script turns that number into words like "Cloudy" or "Raining".
 
 

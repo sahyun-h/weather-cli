@@ -1,6 +1,6 @@
 # weather-cli
 
-A lightweight Python command-line tool that shows the current weather and a 3-day forecast for any city. Poweredfree [Open-Meteo](https://open-meteo.com/) API.
+A lightweight Python command-line tool that shows the current weather and a 3-day forecast for any city. Powered by [Open-Meteo](https://open-meteo.com/) API.
 
 ## Example
 
